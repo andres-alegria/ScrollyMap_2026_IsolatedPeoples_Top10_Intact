@@ -10,7 +10,8 @@ export default {
     // primary forests", is a deck rather than a display line.
     title: 'Where the Forest Holds',
     subtitle:
-      "These are the 10 lands with the lowest primary forest loss",
+      "Tracking tree cover across isolated tribal lands worldwide. "
+      + "These are the 10 lands with the lowest primary forest loss.",
     date: 'Nov. 0, 2026',
     // The intro collage, assembled from individual elements over the paper
     // ground. Positions are percentages of the viewport and are the knob for
@@ -196,7 +197,7 @@ export default {
       card: true,
       hidden: false,
       title: ' ',
-      description: "<p>Mongabay mapped the Indigenous territories, tribal reserves and protected areas around the world with the confirmed presence of peoples living in voluntary isolation and analyzed primary forest cover in the decade from 2015 to 2025.</p><p>This assessment, using public data, exists to give a general sense of the state of forests in the protected lands uncontacted peoples depend on.</p><p>Based on these figures, we ranked the <b>10 lands in tropical humid forests with the lowest detected primary forest loss</b> between 2015 and 2025.</p><p>Using data provided by national organizations, the international working group on Indigenous Peoples in Isolation and Initial Contact (GTI PIACI) and Indigenous experts on the confirmed presence of uncontacted people, Mongabay overlapped it with Indigenous and protected lands (Indigenous territories, tribal reserves and protected areas) and assembled a list of <b>65 defined lands</b> where they live. These exist across nine countries — Bolivia, Brazil, Colombia, Ecuador, India, Indonesia, Paraguay, Peru and Venezuela. Mongabay then analyzed tree cover using Global Nature Watch.</p><p>Among these, 56 lands are located in tropical moist broadleaf forests.</p><p>This assessment does not showcase the exact or unique location of isolated peoples but rather the boundaries of Indigenous and protected lands their presence overlaps with.</p>",
+      description: "<p>Mongabay mapped the Indigenous territories, tribal reserves and protected areas around the world with the confirmed presence of peoples living in voluntary isolation and analyzed primary forest cover in the decade from 2015 to 2025.</p><p>This assessment, using public data, exists to give a general sense of the state of forests in the protected lands uncontacted peoples depend on.</p><p>Based on these figures, we ranked the <b>10 lands with the lowest detected primary forest loss in tropical moist broadleaf forests</b> between 2015 and 2025.</p><p>Using data provided by national organizations, the international working group on Indigenous Peoples in Isolation and Initial Contact (GTI PIACI) and Indigenous experts on the confirmed presence of uncontacted people, Mongabay overlapped it with Indigenous and protected lands (Indigenous territories, tribal reserves and protected areas) and assembled a list of <b>65 defined lands</b> where they live. These exist across nine countries — Bolivia, Brazil, Colombia, Ecuador, India, Indonesia, Paraguay, Peru and Venezuela. Mongabay then analyzed tree cover using Global Nature Watch.</p><p>Among these, 56 lands are located in tropical moist broadleaf forests.</p><p>This assessment does not showcase the exact or unique location of isolated peoples but rather the boundaries of Indigenous and protected lands their presence overlaps with.</p>",
       rotateAnimation: false,
       onChapterEnter: [],
       onChapterExit: [],
@@ -246,7 +247,7 @@ export default {
       hidden: false,
       map: {
         sticky: true,
-        heading: "Below are the <b>top 10 lands in tropical humid forests</b> with the lowest detected primary tree cover loss — the least threatened primary forests — between 2015 and 2025.",
+        heading: "Below are the <b>top 10 lands with the lowest primary tree cover loss in tropical moist forests</b> — the least threatened primary forests — between 2015 and 2025.",
         // The ranked set, read from panel_meta.json by the build script — so
         // these are the same lands the countdown below actually draws, and
         // they cannot drift from it. Ten dots under a heading that says ten,
@@ -470,7 +471,7 @@ export default {
       deck: 'Explore the 10 lands inhabited by voluntarily isolated peoples with the '
           + 'highest tree cover loss in the humid tropics.',
       meta: 'Maps and analysis \u00b7 2015\u20132025',
-      cta: 'Explore the interactive',
+      cta: 'Explore the interactive story',
       // A collage of the companion story's own intro pieces, arranged the way
       // that story arranges them: flat halftones overlapping on paper, each
       // placed in percentages of the box so it holds as the card reshapes.
