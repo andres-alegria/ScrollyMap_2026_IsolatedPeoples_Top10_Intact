@@ -3,42 +3,19 @@
 // Add / remove stage "types" here.
 // Each key in STAGES is a stage "type" you can reference from config.js.
 // Example (in config.js):
-//   { type: "PlainImage", ... }
+//   { type: "stage", stage: "AreaReveal", ... }
 //
-// NOTE: "ComboHorizFilterStage" was removed on purpose (legacy / unused).
+// Only the stages this piece uses are registered. The template's gallery,
+// plain-text and plain-image stages and the loss piece's world map were
+// removed from this fork; copy them back from ScrollyMap_Template or from
+// the loss piece if a later chapter needs one.
 
-import GalleryHorizontalScroll from "./GalleryHorizontalScroll";
-import GalleryFilter from "./GalleryFilter";
-import GalleryFlipImage from "./GalleryFlipImage";
-import PlainText from "./PlainText";
-import PlainImage from "./PlainImage";
 import AreaReveal from "./AreaReveal";
-import WorldLosses from "./WorldLosses";
 import CompanionCard from "./CompanionCard";
 
 export const STAGES = {
-  // Horizontal image-strip scroller
-  GalleryHorizontalScroll,
-
-  // Gallery + filter UI stage
-  GalleryFilter,
-
-  // Horizontal gallery with flip-on-hover cards (mousewheel scroll)
-  GalleryFlipImage,
-
-  // Simple text block stage (no map interaction)
-  PlainText,
-
-  // Full-width (or constrained) image stage
-  PlainImage,
-
-  // One ranked area: pinned mid-screen, three-beat raster reveal
+  // One ranked area: held mid-screen, two-beat raster reveal
   AreaReveal,
-
-  // One of the closing "other lands to watch" chapters: copy left, map right
-
-  // The closing world map: worst-hit land per country, Robinson projection
-  WorldLosses,
 
   // The hand-off to the companion story, after the last land
   CompanionCard,
