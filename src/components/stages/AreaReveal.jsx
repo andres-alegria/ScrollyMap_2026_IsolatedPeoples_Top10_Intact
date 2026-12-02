@@ -14,6 +14,12 @@ gsap.registerPlugin(ScrollTrigger);
 const PANEL_W = 1200;
 const PANEL_SIZES = '(max-width: 999px) 92vw, 45vw';
 
+// One object for every section that sets no timings of its own. A fresh `{}`
+// default is a new object on each draw, and as a dependency of the effect
+// below it made nine of the ten sections tear down and rebuild their scroll
+// logic whenever any chapter entered or left.
+const NO_TIMINGS = {};
+
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const ramp = (p, from, to) => (to <= from ? (p >= to ? 1 : 0) : clamp01((p - from) / (to - from)));
 
@@ -63,7 +69,7 @@ const AreaReveal = ({
   country,
   chapter = {},
   panelLabels = {},
-  timings = {},
+  timings = NO_TIMINGS,
   dwell = 2.6,          // adjust: extra screen-heights each section holds
 }) => {
   const { rank, title, description } = chapter;
