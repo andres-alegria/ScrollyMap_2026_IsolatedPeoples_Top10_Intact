@@ -1,5 +1,4 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 import MapArt from './map-art';
 import './inline-map.scss';
 
@@ -17,8 +16,7 @@ import './inline-map.scss';
  * Nothing here moves, so there is no scroll machinery in this file at all.
  */
 const InlineMap = ({ heading, region }) => {
-  const { t } = useTranslation();
-  const label = heading ? t(heading) : '';
+  const label = heading || '';
 
   return (
     <figure className="inline-map">

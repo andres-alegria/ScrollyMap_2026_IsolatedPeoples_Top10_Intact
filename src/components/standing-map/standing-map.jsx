@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useTranslation } from 'react-i18next';
 import MapArt, { WORLD } from './map-art';
 import './standing-map.scss';
 
@@ -28,12 +27,11 @@ gsap.registerPlugin(ScrollTrigger);
  *   mapHandover   scale, focus — how it leaves
  */
 const StandingMap = ({ heading = '', region = 'world', mapHandover = {} }) => {
-  const { t } = useTranslation();
   const rootRef = useRef(null);
   const leaveRef = useRef(null);
   const frameRef = useRef(null);
 
-  const label = heading ? t(heading) : '';
+  const label = heading || '';
   // The heading carries emphasis, so it is written as HTML. A screen reader
   // wants the words, not the markup.
   const plain = label.replace(/<[^>]+>/g, '');
@@ -93,8 +91,8 @@ const StandingMap = ({ heading = '', region = 'world', mapHandover = {} }) => {
   return (
     <div className="standing-map" ref={rootRef}>
       <div className="standing-map__leaving" ref={leaveRef}>
-        {/* Type, not an SVG label: it has to wrap on a phone, be read by a
-            screen reader and be translated with the rest of the piece.
+        {/* Type, not an SVG label: it has to wrap on a phone and be read by
+            a screen reader.
             Written as HTML because this line carries the emphasis it had as
             the hand-off paragraph, which is where it came from. */}
         {label && (
