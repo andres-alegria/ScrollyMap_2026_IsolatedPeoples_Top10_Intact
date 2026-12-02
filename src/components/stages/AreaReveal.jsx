@@ -58,12 +58,6 @@ const refreshWhenSettled = () => {
 const AreaReveal = ({
   areaId,
   panels = {},
-  // The opening section of the countdown, whose panels have to be there the
-  // moment the reader arrives. It is set in config rather than inferred from
-  // the rank, because which rank opens the countdown is a property of the
-  // story: the loss piece opens at #10 and climbs to #1, and this one opens
-  // whereever its ranked list starts.
-  eager = false,
   scale = {},
   locator,
   adm1,
@@ -210,20 +204,20 @@ const AreaReveal = ({
       <div className="area-section__body">
         <div className="area-section__panel">
           <div className="area-reveal__frame" ref={frameRef}>
-            {/* The countdown opens at #10, so that is the one area whose
-                panels have to be there the moment the reader arrives. The
-                other nine were being fetched at the same time — 5.6 MB of
-                imagery for areas the reader had not reached, competing with
-                the intro for a narrow connection. They load on approach
-                instead; the sticky section is several screens tall, so the
-                browser has a long run-up to fetch them in. */}
+            {/* Every area loads on approach, the one the countdown opens on
+                included. All ten were once fetched at page load, imagery for
+                areas the reader had not reached, competing with the intro for
+                a narrow connection. The opening area then stayed eager, but it
+                sits five to seven screens down, and its two panels were still
+                racing the intro collage on a phone. The fetch above starts
+                1.2 screens ahead of every section, this one too. */}
             <img
               className="area-reveal__img"
               src={panels.region}
               srcSet={panelSrcSet(panels.region, PANEL_W)}
               sizes={PANEL_SIZES}
               alt=""
-              loading={eager ? 'eager' : 'lazy'}
+              loading="lazy"
               decoding="async"
             />
             <img
@@ -233,7 +227,7 @@ const AreaReveal = ({
               srcSet={panelSrcSet(panels.interior, PANEL_W)}
               sizes={PANEL_SIZES}
               alt=""
-              loading={eager ? 'eager' : 'lazy'}
+              loading="lazy"
               decoding="async"
               style={{ opacity: 0 }}
             />

@@ -265,7 +265,6 @@ export default {
       type: 'stage',
       stage: 'AreaReveal',
       areaId: 10,
-      eager: true,
       panels: {
         region: '/panels/10_pupuna_region.webp',
         interior: '/panels/10_pupuna_interior.webp',
