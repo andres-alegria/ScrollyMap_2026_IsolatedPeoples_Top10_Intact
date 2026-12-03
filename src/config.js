@@ -12,7 +12,7 @@ export default {
     subtitle:
       "Tracking tree cover across isolated tribal lands worldwide. "
       + "These are the 10 lands with the lowest primary forest loss.",
-    date: 'Nov. 0, 2026',
+    date: 'Dec. 3, 2026',
     // The intro collage, assembled from individual elements over the paper
     // ground. Positions are percentages of the viewport and are the knob for
     // arranging this — nothing in the components hard-codes a layout.
@@ -454,43 +454,52 @@ export default {
       description: "<p>Home to the Sentinelese people, this 5,967-hectare (14,745-acre) reserve in India recorded <b>no primary forest loss at all</b> between 2015 and 2025.</p><ul class='area-facts'><li><span class='area-facts__label'>Tree cover loss due to wildfires:</span> Not recorded</li></ul>",
     },
 
-    // The hand-off to the companion story. After the last land, before the
-    // credits. Shape taken from the card drafted for the loss piece when we
-    // were weighing how to put that story into an article.
-    {
-      id: 'companion',
-      type: 'stage',
-      stage: 'CompanionCard',
-      // PLACEHOLDER — the loss piece's current Vercel address. Swap it for
-      // the published Mongabay URL when that exists; it is the only thing on
-      // this chapter that has to change.
-      href: 'https://scrollymap2026isolatedpeoplestop10l.vercel.app/',
-      eyebrow: 'The companion story',
-      heading: 'Forests at the Edge',
-      deck: 'Explore the 10 lands inhabited by voluntarily isolated peoples with the '
-          + 'highest tree cover loss in the humid tropics.',
-      meta: 'Maps and analysis \u00b7 2015\u20132025',
-      cta: 'Explore the interactive story',
-      // A collage of the companion story's own intro pieces, arranged the way
-      // that story arranges them: flat halftones overlapping on paper, each
-      // placed in percentages of the box so it holds as the card reshapes.
-      // Their red band is this card's accent, so they need no treatment here.
-      //
-      //   left/right, top/bottom   where the piece sits
-      //   width                    as % of the collage box; height follows
-      //                            the file's own ratio
-      //   order                    later pieces stack over earlier ones
-      art: {
-        ground: '#efe9e0',                   // adjust collage ground
-        pieces: [
-          { src: '/companion/edge-people-water.webp', left: '9%',  top: '7%',     width: '62%' },
-          { src: '/companion/edge-house.webp',        left: '39%', bottom: '7%',  width: '56%' },
-          { src: '/companion/edge-face.webp',         left: '3%',  bottom: '10%', width: '20%' },
-        ],
-        alt: 'A collage from the companion story: people crossing a river sandbank, '
-           + 'an aerial view of a ring of thatched longhouses, and a close-up of a '
-           + 'face, printed as halftones and banded in red.',
-      },
-    },
+    // PARKED, Dec. 3 — the hand-off card to the companion story is out of the
+    // piece until "Forests at the Edge" is published and has a real URL.
+    //
+    // To bring it back: uncomment the block below and replace `href` with the
+    // published address. Nothing else was removed — the CompanionCard stage,
+    // its stylesheet, its entry in stage-registry.js and the three collage
+    // files in public/companion/ are all still here, so this is the only edit
+    // the restore needs.
+    //
+    // // The hand-off to the companion story. After the last land, before the
+    // // credits. Shape taken from the card drafted for the loss piece when we
+    // // were weighing how to put that story into an article.
+    // {
+    //   id: 'companion',
+    //   type: 'stage',
+    //   stage: 'CompanionCard',
+    //   // PLACEHOLDER — the loss piece's current Vercel address. Swap it for
+    //   // the published Mongabay URL when that exists; it is the only thing on
+    //   // this chapter that has to change.
+    //   href: 'https://scrollymap2026isolatedpeoplestop10l.vercel.app/',
+    //   eyebrow: 'The companion story',
+    //   heading: 'Forests at the Edge',
+    //   deck: 'Explore the 10 lands inhabited by voluntarily isolated peoples with the '
+    //       + 'highest tree cover loss in the humid tropics.',
+    //   meta: 'Maps and analysis \u00b7 2015\u20132025',
+    //   cta: 'Explore the interactive story',
+    //   // A collage of the companion story's own intro pieces, arranged the way
+    //   // that story arranges them: flat halftones overlapping on paper, each
+    //   // placed in percentages of the box so it holds as the card reshapes.
+    //   // Their red band is this card's accent, so they need no treatment here.
+    //   //
+    //   //   left/right, top/bottom   where the piece sits
+    //   //   width                    as % of the collage box; height follows
+    //   //                            the file's own ratio
+    //   //   order                    later pieces stack over earlier ones
+    //   art: {
+    //     ground: '#efe9e0',                   // adjust collage ground
+    //     pieces: [
+    //       { src: '/companion/edge-people-water.webp', left: '9%',  top: '7%',     width: '62%' },
+    //       { src: '/companion/edge-house.webp',        left: '39%', bottom: '7%',  width: '56%' },
+    //       { src: '/companion/edge-face.webp',         left: '3%',  bottom: '10%', width: '20%' },
+    //     ],
+    //     alt: 'A collage from the companion story: people crossing a river sandbank, '
+    //        + 'an aerial view of a ring of thatched longhouses, and a close-up of a '
+    //        + 'face, printed as halftones and banded in red.',
+    //   },
+    // },
   ],
 };
