@@ -193,18 +193,12 @@ const AreaReveal = ({
   }, [areaId, panels, timings, dwell]);
 
   // First-level division and country. A sibling of the name rather than a
-  // child of it: the title is a column flex, so a sibling becomes its own row
-  // — which is exactly the third line this wants to be.
+  // child of it: the title is a wrapping flex row, and this one is given a
+  // full-width basis, so it falls onto its own line under the name.
   const place = [adm1, country].filter(Boolean).join(', ');
 
   return (
     <section className="area-section" ref={sectionRef}>
-      <h3 className="area-section__title font-lora">
-        {rank && <span className="area-section__rank">{rank}</span>}
-        <span className="area-section__name">{title || ''}</span>
-        {place && <span className="area-section__place">({place})</span>}
-      </h3>
-
       <div className="area-section__body">
         <div className="area-section__panel">
           <div className="area-reveal__frame" ref={frameRef}>
@@ -241,6 +235,18 @@ const AreaReveal = ({
         </div>
 
         <div className="area-section__card">
+          {/* The heading sits in this column rather than across the top of
+              the section. Above the map it cost 113px of the section's
+              height, and because the section is exactly one viewport tall
+              with its content centred, that pushed the map's lower edge off
+              the bottom of the frame wherever the host page's header had
+              pushed the frame down. Here it costs nothing: this column was
+              the shorter of the two. */}
+          <h3 className="area-section__title font-lora">
+            {rank && <span className="area-section__rank">{rank}</span>}
+            <span className="area-section__name">{title || ''}</span>
+            {place && <span className="area-section__place">({place})</span>}
+          </h3>
           <BeatIndicator
             ref={indRef}
             beats={panelLabels.beats || []}

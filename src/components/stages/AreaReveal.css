@@ -7,7 +7,8 @@
      sizes rather than unrelated values. Furniture (scale bar) is deliberately
      the smallest thing on screen; the paragraph is the largest text.
      Adjust the ramp here rather than on the individual rules below. */
-  --fs-rank: clamp(2.5rem, 4.6vw, 3.75rem);        /* rank number: 40 → 60px */
+  --fs-rank: clamp(2.5rem, 4.6vw, 3.75rem);        /* display rank, if the heading ever goes back over the map */
+  --fs-rank-side: clamp(1.6rem, 2.6vw, 2.25rem);   /* rank beside the name: 26 → 36px */
   --fs-name: clamp(1.25rem, 2vw, 1.75rem);         /* area name:   20 → 28px */
   --fs-lede: clamp(0.9rem, 1.2vw, 1.1rem);         /* "Home to":   14 → 18px */
   --fs-body: clamp(15px, 1.2vw, 18px);             /* paragraph */
@@ -49,19 +50,22 @@
   overflow: hidden;
 }
 
-/* Two lines: the rank sits above the name, so long names no longer have to
-   share a line with the number and the block is a predictable height. */
+/* In the text column, so it reads with the figures rather than over the map.
+   The rank sits beside the name instead of above it: two lines instead of
+   three, left-aligned with everything under it, and it fills what was empty
+   at the top of that column. No margin — the card's own gap spaces it. */
 .area-section__title {
-  margin: 0 0 clamp(10px, 2.2vh, 24px);            /* adjust title-to-frame gap */
+  margin: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  flex-flow: row wrap;
+  align-items: baseline;
+  column-gap: 0.5rem;                              /* adjust rank-to-name gap */
+  text-align: left;
   flex: 0 0 auto;
 }
 
 .area-section__rank {
-  font-size: var(--fs-rank);
+  font-size: var(--fs-rank-side);
   font-weight: 400;
   line-height: 1;
   color: var(--ink-mute);                          /* adjust rank colour */
@@ -74,13 +78,14 @@
   color: var(--ink);                               /* adjust name colour */
 }
 
-/* Third line of the title block. The qualifier is metadata, not display, so
+/* Second line of the title block. The qualifier is metadata, not display, so
    it takes the text face, leaving the serif to the rank and the name above. */
 .area-section__place {
   font-family: var(--font-text);
   font-size: var(--fs-lede);
   line-height: 1.3;
-  margin-top: 0.35em;                              /* adjust name-to-place gap */
+  flex: 1 0 100%;                                  /* its own line under the name */
+  margin-top: 0.2em;                               /* adjust name-to-place gap */
   color: var(--ink-mute);                          /* adjust qualifier colour */
 }
 
@@ -203,11 +208,12 @@
      do not. */
   .area-section__place { display: none; }
 
+  /* Left, not centred. The heading is now the first line of the text column
+     and sits directly above the legend and the paragraph, which are left
+     aligned at the same width; centring it over them would read as a mistake.
+     The row and baseline the old rule set here are the default now. */
   .area-section__title {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.4em;                                    /* adjust rank-to-name gap */
   }
 
@@ -248,9 +254,5 @@
 
   .area-section {
     gap: 0.6vh;
-  }
-
-  .area-section__title {
-    margin-bottom: clamp(6px, 1.2vh, 14px);
   }
 }
