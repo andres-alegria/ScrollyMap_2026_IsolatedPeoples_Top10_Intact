@@ -12,7 +12,7 @@ export default {
     subtitle:
       "Tracking tree cover across isolated tribal lands worldwide. "
       + "These are the 10 lands with the lowest primary forest loss.",
-    date: '3 Dec 2026',
+    date: '8 Dec 2026',
     // The intro collage, assembled from individual elements over the paper
     // ground. Positions are percentages of the viewport and are the knob for
     // arranging this — nothing in the components hard-codes a layout.
