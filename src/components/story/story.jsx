@@ -32,16 +32,22 @@ const Story = ({ title, subtitle, byline, theme, chapters, alignment, currentCha
           do not correspond. There, chapter 06 is the held map that ends the
           introduction and chapter 07 is the world map AFTER the countdown, so
           `hideAt` puts the bar away once the ranking is over. Here the held map
-          is chapter 07 and nothing follows the countdown, so the same pair of
-          ids would raise the bar for one screen and then hide it for the whole
-          ranking — which is what it did. The bar now rises as the held map
-          leaves and stays up to the end. */}
+          is chapter 07, so the same pair of ids would raise the bar for one
+          screen and then hide it for the whole ranking — which is what it did.
+          The bar rises as the held map leaves.
+
+          `hideAt` is the hand-off card, the one chapter after the countdown.
+          It was absent while that card was parked, and the bar then stayed up
+          to the end; with the card back, leaving it up would hover the ranking's
+          navigation over a door out of the piece. The loss piece hides the bar
+          at its own first post-countdown chapter for the same reason. */}
       <AreaMenu
         items={(chapters || [])
           .filter((c) => c.areaId && c.id)
           .map((c) => ({ id: c.id, rank: c.rank, title: c.title,
                          menuName: c.menuName, country: c.country }))}
         showAfter="chapter 07"
+        hideAt="companion"
       />
 
       <div id="features" className="w-full block">
