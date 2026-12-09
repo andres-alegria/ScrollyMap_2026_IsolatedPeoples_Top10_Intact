@@ -177,7 +177,7 @@ export default {
       // it names them, so the reader sees the spread rather than being told.
       map: {
         inline: true,
-        heading: 'Indigenous and protected lands worldwide',
+        heading: 'Voluntary isolated peoples in Indigenous and protected lands',
         region: 'world',
       },
       alignment: 'fully',
